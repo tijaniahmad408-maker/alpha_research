@@ -1,0 +1,154 @@
+{
+  "blocked_clusters": [
+    "CL-1A",
+    "OPTIONS_PCR_OI_IV",
+    "INTRADAY_HORRO_REVERSION"
+  ],
+  "submitted": [
+    {
+      "alpha_id": "QPNmGGXG",
+      "name": "Day 11 - II",
+      "cluster": "CL-1A",
+      "universe": "TOP3000",
+      "neutralization": "INDUSTRY",
+      "decay": 12,
+      "date_submitted_ny": "2026-12-17",
+      "sharpe": 1.91,
+      "fitness": 1.84,
+      "expression": "fnd = add(group_rank(ts_rank(ts_backfill(cashflow_op, 120) / enterprise_value, 252), industry) - 0.5, group_rank(ts_rank(ts_backfill(operating_income, 120) / cap, 252), industry) - 0.5, filter=true); anl = add(group_rank(ts_mean(vec_avg(anl4_dez1basicafv4_est) / abs(vec_avg(anl4_dez1basicafv4_preest)), 20), industry) - 0.5, group_rank(ts_rank(ts_backfill(anl4_afv4_median_eps, 60) / close, 60), industry) - 0.5, group_rank(ts_rank(ts_backfill(sales_estimate_average_annual, 60) / cap, 60), industry) - 0.5, filter=true); peer = group_neutralize(-quantile(ts_decay_linear(ts_regression(zscore(returns), zscore(rel_ret_all), 20, lag=0, rettype=0), 5)), densify(pv13_h_min2_3000_sector)); signed_power(quantile(add(quantile(fnd), quantile(anl), peer, filter=true)), 3)",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "Xgvqxpm1",
+      "name": "Day 11 - I",
+      "cluster": "GOODWILL_ANL4_ACTUAL",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-17",
+      "sharpe": 2.01,
+      "fitness": 2.11,
+      "expression": "alpha=-ts_delay(zscore(ts_mean(goodwill/ppent,2)),100)*(rank(anl4_fs_actual_1qf_v4_nd_netprofita_value/anl4_fs_actual_1qf_v4_nd_ebitda_value)*rank(anl4_capex_high)+rank(anl4_fs_detail_estimates_advanced_af_nd_grossincome_mean/anl4_ebitda_mean))-ts_rank(anl4_fs_detail_estimates_advanced_af_nd_netprofit_number,28);",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "WjomnVwG",
+      "name": "Day 10",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-16",
+      "sharpe": 1.88,
+      "fitness": 4.0,
+      "expression": "intra_ret = (close - open) / open; clv = (2 * close - high - low) / (high - low + 0.0001); hybrid_ret = 0.6 * intra_ret + 0.4 * clv * ts_std_dev(intra_ret, 20); fund_ratio = ts_backfill(anl4_fs_detail_estimates_advanced_af_nd_grossincome_mean / anl4_ebitda_mean, 1120); key = rank(fund_ratio); mean_returns = group_mean(hybrid_ret, key, industry);",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "wp2p3o31",
+      "name": "day 9",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-15",
+      "sharpe": 2.39,
+      "fitness": 5.6,
+      "expression": "intra_ret=close/open-1; mean_returns=group_mean(intra_ret,rank(ts_backfill(anl4_fs_detail_estimates_advanced_af_nd_grossincome_mean/anl4_ebitda_mean,1120)),exchange); horro=abs(intra_ret-mean_returns)/(abs(intra_ret)+abs(mean_returns)+0.11);",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "wp37Pewx",
+      "name": "day 8",
+      "cluster": "OPTIONS_PCR_OI_IV",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-14",
+      "sharpe": 2.51,
+      "fitness": 2.49,
+      "expression": "group_neutralize(trade_when(rank(ts_zscore(ts_backfill(pcr_oi_150, 60), 15)) < 0.40 && rank(ts_zscore(ts_backfill(pcr_oi_150, 60), 5)) < 0.38 && rank(adv20) > 0.15, ts_decay_linear((implied_volatility_call_150 - implied_volatility_mean_150) / implied_volatility_mean_150, 1), -1), industry)",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "j2oOo67O",
+      "name": "day 7",
+      "cluster": "OPTIONS_PCR_OI_IV",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-13",
+      "sharpe": 1.79,
+      "fitness": 1.41,
+      "expression": "pcr_oi_90 pcr_oi_20 implied_volatility_call_60",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "88VV1NZl",
+      "name": "day 6",
+      "cluster": "OPTIONS_PCR_OI_IV",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-12",
+      "sharpe": 1.73,
+      "fitness": 1.69,
+      "expression": "group_neutralize(trade_when(rank(ts_delta(pcr_oi_30,3))<0.35 && rank(ts_delta(pcr_oi_30,4))<0.32 && rank(ts_delta(pcr_oi_30,7))<0.48 && rank(adv20)>0.10, ts_mean(implied_volatility_call_30-implied_volatility_mean_30,2), -1), industry)",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "2r9m7VJP",
+      "name": "alpha correct",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-11",
+      "sharpe": 1.91,
+      "fitness": 1.03,
+      "expression": "two_day_return = ts_sum(returns, 2); volatility = ts_std_dev(returns, 10); normalized_return = two_day_return / volatility;",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "3q1X0XAQ",
+      "name": "day 5",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-11",
+      "sharpe": 1.99,
+      "fitness": 3.24,
+      "expression": "intra_ret=close/open-1;mean_returns=group_mean(intra_ret,rank(ts_mean(cap,18)),market);horro=abs(intra_ret-mean_returns)/(abs(intra_ret)+abs(mean_returns)+0.12);",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "blJQ5RQr",
+      "name": "day 4",
+      "cluster": "OPTIONS_PCR_OI_IV",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-10",
+      "sharpe": 2.28,
+      "fitness": 2.88,
+      "expression": "group_neutralize(trade_when(rank(ts_delta(pcr_oi_150,3))<0.31&&rank(ts_delta(pcr_oi_20,4))<0.28&&rank(ts_delta(pcr_oi_20,7))<0.44&&rank(adv20)>0.10,ts_mean(implied_volatility_call_150-implied_volatility_mean_180,12),-1),industry)",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "783d85g2",
+      "name": "Ahmad Tijani",
+      "cluster": "OPTIONS_PCR_OI_IV",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-09",
+      "sharpe": 1.83,
+      "fitness": 2.14,
+      "expression": "group_neutralize(trade_when(rank(ts_delta(pcr_oi_120,3))<0.31&&rank(ts_delta(pcr_oi_30,4))<0.28&&rank(ts_delta(pcr_oi_120,7))<0.44&&rank(adv20)>0.10,ts_mean(implied_volatility_call_120-implied_volatility_mean_180,12),-1),industry)",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "A1eOambQ",
+      "name": "alpha ahmad",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-08",
+      "sharpe": 2.11,
+      "fitness": 4.6,
+      "expression": "intra_ret=close/open-1; mean_returns=group_mean(intra_ret,rank(ts_mean(cap,20)),sector); horro=abs(intra_ret-mean_returns)/(abs(intra_ret)+abs(mean_returns));",
+      "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "GrX09JwZ",
+      "name": "anonymous",
+      "cluster": "INTRADAY_HORRO_REVERSION",
+      "universe": "TOP3000",
+      "date_submitted_ny": "2026-12-07",
+      "sharpe": 1.7,
+      "fitness": 3.48,
+      "expression": "ret = (high + low + close) / (3 * open) - 1;signal = ts_mean(ret * ts_std_dev(max(ret,0),35),10);alpha = -ts_decay_linear(quantile(zscore(signal),driver=\"cauchy\"),350);",
+      "source": "seed_account_audit"
+    }
+  ]
+}

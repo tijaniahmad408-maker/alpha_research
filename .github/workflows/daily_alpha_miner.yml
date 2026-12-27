@@ -1,0 +1,117 @@
+name: Daily WorldQuant BRAIN Alpha Miner
+
+on:
+  schedule:
+    # Primary daily run (~6:15 AM EST, after BRAIN's 3 AM EST quota reset)
+    - cron: "15 11 * * *"
+    # Backup retry run (~2:15 PM EST) — exits immediately if 2 alphas were already submitted today
+    - cron: "15 19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (simulate & check, do NOT submit)"
+        required: false
+        type: boolean
+        default: false
+      target_submissions:
+        description: "Target submitted alphas for today (EST)"
+        required: false
+        type: string
+        default: "2"
+      max_simulations:
+        description: "Maximum simulations in this run"
+        required: false
+        type: string
+        default: "24"
+      focus_clusters:
+        description: "Optional comma-separated cluster tags (e.g. CL-9,CL-4)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-alpha-miner
+  cancel-in-progress: false
+
+jobs:
+  mine-and-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Verify required repository secrets
+        env:
+          WQ_EMAIL: ${{ secrets.WQ_EMAIL }}
+          WQ_PASSWORD: ${{ secrets.WQ_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$WQ_EMAIL" ] || [ -z "$WQ_PASSWORD" ]; then
+            echo "::error::Missing WQ_EMAIL or WQ_PASSWORD repository secret. Add them under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::GEMINI_API_KEY is not set; miner will run using the curated orthogonal seed bank + deterministic mutations only."
+          fi
+
+      - name: Run daily alpha miner
+        env:
+          WQ_EMAIL: ${{ secrets.WQ_EMAIL }}
+          WQ_PASSWORD: ${{ secrets.WQ_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          DAILY_SUBMIT_TARGET: ${{ inputs.target_submissions || vars.DAILY_SUBMIT_TARGET || '2' }}
+          MAX_SIMULATIONS_PER_RUN: ${{ inputs.max_simulations || vars.MAX_SIMULATIONS_PER_RUN || '24' }}
+          MAX_CONCURRENT_SIMS: "3"
+          ENABLE_AUTO_SUBMIT: ${{ inputs.dry_run && 'false' || 'true' }}
+          FOCUS_CLUSTERS: ${{ inputs.focus_clusters || '' }}
+          MIN_SHARPE: ${{ vars.MIN_SHARPE || '1.25' }}
+          MIN_FITNESS: ${{ vars.MIN_FITNESS || '1.0' }}
+          MAX_SELF_CORR: ${{ vars.MAX_SELF_CORR || '0.70' }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "$ENABLE_AUTO_SUBMIT" = "true" ]; then
+            python -m alpha_miner.runner --auto-submit
+          else
+            python -m alpha_miner.runner --dry-run
+          fi
+
+      - name: Persist updated research memory and orthogonality registry
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/alpha_history.json state/orthogonality_registry.json
+            git commit -m "chore(state): update daily alpha history and orthogonality registry [skip ci]"
+            git push
+          else
+            echo "No state changes to commit."
+          fi
+
+      - name: Upload state snapshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpha-miner-state-${{ github.run_id }}
+          path: state/
+          retention-days: 30
