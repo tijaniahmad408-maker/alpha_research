@@ -1,9 +1,4 @@
 {
-  "blocked_clusters": [
-    "CL-1A",
-    "OPTIONS_PCR_OI_IV",
-    "INTRADAY_HORRO_REVERSION"
-  ],
   "submitted": [
     {
       "alpha_id": "QPNmGGXG",
@@ -149,6 +144,115 @@
       "fitness": 3.48,
       "expression": "ret = (high + low + close) / (3 * open) - 1;signal = ts_mean(ret * ts_std_dev(max(ret,0),35),10);alpha = -ts_decay_linear(quantile(zscore(signal),driver=\"cauchy\"),350);",
       "source": "seed_account_audit"
+    },
+    {
+      "alpha_id": "RRlwwObd",
+      "name": "day 17",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "MARKET",
+      "decay": 4,
+      "date_submitted_ny": "2026-12-23",
+      "sharpe": 1.87,
+      "fitness": 1.56,
+      "expression": "trade_when(pcr_oi_270 < 1, (implied_volatility_call_270-implied_volatility_put_270), -1)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "wp2Ql3YQ",
+      "name": "Day 15 - I",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "date_submitted_ny": "2026-12-21",
+      "sharpe": 1.66,
+      "fitness": 2.65,
+      "expression": "ret_signal=(close/open)-1;mean_returns=group_mean(ret_signal,rank(ts_mean(cap,90)),market);horro=abs(ret_signal-mean_returns)/(abs(ret_signal)+abs(mean_returns)+0.2);horro_day=ts_mean(horro,65);ret_std=ts_std_dev(ret_signal,65);adj_ret=horro_day*ret_std*ret_signal;adj_ret_mean=ts_mean(adj_ret,80);adj_ret_std=ts_std_dev(adj_ret,80);horro_std_bonus=quantile(adj_ret_mean)+rank(adj_ret_std*ts_delta(adj_ret_mean,7));signal=-quantile(horro_std_bonus,driver=\"cauchy\");ts_decay_linear(signal,12)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "xA2j2RQg",
+      "name": "Day 14 - II",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "NONE",
+      "decay": 4,
+      "date_submitted_ny": "2026-12-20",
+      "sharpe": 1.49,
+      "fitness": 3.11,
+      "expression": "vwap_ret = (close - vwap) / vwap;\r\nret_std = ts_std_dev(vwap_ret, 120);\r\npeer_ret = group_mean(vwap_ret, 1, subindustry);\r\nhorro = abs(vwap_ret - peer_ret) / (abs(vwap_ret) + abs(peer_ret) + 0.005);\r\nadj_ret = ts_mean(horro, 20) * ret_std * vwap_ret;\r\nscore = quantile(ts_mean(adj_ret, 60)) + quantile(ts_std_dev(adj_ret, 120));\r\nsig = ts_decay_linear(-quantile(score, driver=\"cauchy\"), 3);\r\ntrade_when(volume > adv20, sig, -1)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "j2PNdEzO",
+      "name": "Day 14 - I",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "INDUSTRY",
+      "decay": 5,
+      "date_submitted_ny": "2026-12-20",
+      "sharpe": 1.51,
+      "fitness": 1.17,
+      "expression": "rev_ratio = vec_avg(anl4_dez1basicafv4_est) / abs(vec_avg(anl4_dez1basicafv4_preest));\r\ney_mom = ts_rank(ts_backfill(anl4_afv4_median_eps, 60) / close, 60);\r\ngroup_rank(ts_mean(rev_ratio, 20), industry) + group_rank(ey_mom, industry)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "gJg13Xqm",
+      "name": "Day 13 - I",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "SECTOR",
+      "decay": 6,
+      "date_submitted_ny": "2026-12-19",
+      "sharpe": 1.6,
+      "fitness": 1.41,
+      "expression": "ts_decay_linear(\r\n    group_zscore(ts_backfill(liabilities/assets, 60), subindustry) +\r\n    group_zscore(ts_arg_min(ts_backfill(debt/equity, 60), 250), subindustry) +\r\n    rank(ts_backfill(anl4_cff_flag, 60)) -\r\n    group_zscore(ts_backfill(assets/liabilities_curr, 60), subindustry),\r\n    10\r\n)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "wp2XLPM2",
+      "name": "day 12 - III",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 4,
+      "date_submitted_ny": "2026-12-18",
+      "sharpe": 1.34,
+      "fitness": 1.06,
+      "expression": "cf_ev = ts_rank(ts_backfill(cashflow_op, 120) / enterprise_value, 252) - 0.5;\r\noi_ev = ts_rank(ts_backfill(operating_income, 120) / enterprise_value, 252) - 0.5;\r\ncf_cap = ts_rank(ts_backfill(cashflow_op, 120) / cap, 252) - 0.5;\r\noi_cap = ts_rank(ts_backfill(operating_income, 120) / cap, 252) - 0.5;\r\nsig = add(cf_ev, oi_ev, cf_cap, oi_cap, filter=true);\r\nquantile(group_zscore(sig, industry), driver=cauchy)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "78vgJnkL",
+      "name": "day 12 - II",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP1000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 4,
+      "date_submitted_ny": "2026-12-18",
+      "sharpe": 1.68,
+      "fitness": 1.5,
+      "expression": "cf_ev = ts_rank(ts_backfill(cashflow_op, 120) / enterprise_value, 252) - 0.5;\r\noi_ev = ts_rank(ts_backfill(operating_income, 120) / enterprise_value, 252) - 0.5;\r\ncf_cap = ts_rank(ts_backfill(cashflow_op, 120) / cap, 252) - 0.5;\r\noi_cap = ts_rank(ts_backfill(operating_income, 120) / cap, 252) - 0.5;\r\nsig = add(cf_ev, oi_ev, cf_cap, oi_cap, filter=true);\r\nquantile(group_zscore(sig, industry), driver=cauchy)",
+      "source": "brain_api"
+    },
+    {
+      "alpha_id": "YPEWz2lR",
+      "name": "day 12 - I",
+      "cluster": "LIVE_SYNC",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "date_submitted_ny": "2026-12-18",
+      "sharpe": 1.72,
+      "fitness": 1.18,
+      "expression": "ovn = rank(ts_decay_linear((open - ts_delay(close, 1)) / ts_delay(close, 1), 10)) - 0.5;\r\nintra = -rank(ts_decay_linear((close - open) / open, 10)) + 0.5;\r\nclv = -rank(ts_decay_linear((2 * close - high - low) / (high - low), 5)) + 0.5;\r\npv_sp = -rank(ts_corr(rank(vwap), rank(volume), 10)) + 0.5;\r\nquantile(add(ovn, intra, clv, pv_sp, filter=true))",
+      "source": "brain_api"
     }
+  ],
+  "blocked_clusters": [
+    "CL-1A",
+    "OPTIONS_PCR_OI_IV",
+    "INTRADAY_HORRO_REVERSION"
   ]
 }

@@ -12,7 +12,9 @@
       "turnover": 0.377,
       "drawdown": 0.0645,
       "status": "SIMULATED",
-      "diagnostics": ["Weak aggregate Sharpe (0.14) and high TO (37.70%)."]
+      "diagnostics": [
+        "Weak aggregate Sharpe (0.14) and high TO (37.70%)."
+      ]
     },
     {
       "alpha_id": "npeOerlM",
@@ -26,7 +28,9 @@
       "turnover": 0.3166,
       "drawdown": 0.1006,
       "status": "SIMULATED",
-      "diagnostics": ["Weak aggregate Sharpe (0.20) and overlaps options family."]
+      "diagnostics": [
+        "Weak aggregate Sharpe (0.20) and overlaps options family."
+      ]
     },
     {
       "alpha_id": "VkmYmRlJ",
@@ -40,8 +44,16 @@
       "turnover": 0.0213,
       "drawdown": 0.1333,
       "status": "SIMULATED",
-      "yearly_sharpes": {"2019": 1.17, "2020": -1.39, "2021": 1.67, "2022": 1.66, "2023": 0.19},
-      "diagnostics": ["Strong 0-quota signal (56.83 bps margin)! Only 2020 crashed (-1.39); combine with model51 or beta-bucket neutralize."]
+      "yearly_sharpes": {
+        "2019": 1.17,
+        "2020": -1.39,
+        "2021": 1.67,
+        "2022": 1.66,
+        "2023": 0.19
+      },
+      "diagnostics": [
+        "Strong 0-quota signal (56.83 bps margin)! Only 2020 crashed (-1.39); combine with model51 or beta-bucket neutralize."
+      ]
     },
     {
       "alpha_id": "vRpJGKEQ",
@@ -55,8 +67,16 @@
       "turnover": 0.1647,
       "drawdown": 0.1567,
       "status": "SIMULATED",
-      "yearly_sharpes": {"2019": -0.77, "2020": 2.44, "2021": -0.11, "2022": 0.04, "2023": 0.63},
-      "diagnostics": ["Spikes +2.44 in 2020 and +0.63 in 2023 — ideal orthogonal hedge for model16/fundamental."]
+      "yearly_sharpes": {
+        "2019": -0.77,
+        "2020": 2.44,
+        "2021": -0.11,
+        "2022": 0.04,
+        "2023": 0.63
+      },
+      "diagnostics": [
+        "Spikes +2.44 in 2020 and +0.63 in 2023 \u2014 ideal orthogonal hedge for model16/fundamental."
+      ]
     },
     {
       "alpha_id": "78vKmAxb",
@@ -70,8 +90,16 @@
       "turnover": 0.039,
       "drawdown": 0.042,
       "status": "SIMULATED",
-      "yearly_sharpes": {"2019": 0.5, "2020": -0.14, "2021": -0.58, "2022": 0.87, "2023": 0.44},
-      "diagnostics": ["Very low DD (4.20%), 0-quota underutilized, positive in 2019/2022/2023."]
+      "yearly_sharpes": {
+        "2019": 0.5,
+        "2020": -0.14,
+        "2021": -0.58,
+        "2022": 0.87,
+        "2023": 0.44
+      },
+      "diagnostics": [
+        "Very low DD (4.20%), 0-quota underutilized, positive in 2019/2022/2023."
+      ]
     },
     {
       "alpha_id": "omJ9GpWv",
@@ -85,8 +113,16 @@
       "turnover": 0.0434,
       "drawdown": 0.074,
       "status": "SIMULATED",
-      "yearly_sharpes": {"2019": -0.21, "2020": -0.91, "2021": 2.33, "2022": 1.89, "2023": 0.32},
-      "diagnostics": ["Passed Sub-Universe (0.43 > 0.25); strong 2021-2022 (+2.33, +1.89)."]
+      "yearly_sharpes": {
+        "2019": -0.21,
+        "2020": -0.91,
+        "2021": 2.33,
+        "2022": 1.89,
+        "2023": 0.32
+      },
+      "diagnostics": [
+        "Passed Sub-Universe (0.43 > 0.25); strong 2021-2022 (+2.33, +1.89)."
+      ]
     },
     {
       "alpha_id": "E58rzqO1",
@@ -100,9 +136,455 @@
       "turnover": 0.1452,
       "drawdown": 0.0831,
       "status": "SIMULATED",
-      "yearly_sharpes": {"2019": 0.21, "2020": -0.88, "2021": 1.86, "2022": 0.37, "2023": -0.76},
-      "diagnostics": ["Moderate 2021 (+1.86); best combined with Spearman VWAP-volume."]
+      "yearly_sharpes": {
+        "2019": 0.21,
+        "2020": -0.88,
+        "2021": 1.86,
+        "2022": 0.37,
+        "2023": -0.76
+      },
+      "diagnostics": [
+        "Moderate 2021 (+1.86); best combined with Spearman VWAP-volume."
+      ]
+    },
+    {
+      "alpha_id": "leGQwPv2",
+      "name": "m16_beta_bucket_neut",
+      "cluster": "CL-9_MODEL16_BETA",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 4,
+      "expression": "m1 = -ts_rank(multi_factor_static_score_derivative, 120) + 0.5;\nm2 = -ts_rank(relative_valuation_rank_derivative, 120) + 0.5;\nm3 = -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5;\nm4 = -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5;\nraw = quantile(add(m1, m2, m3, m4, filter=true));\ngroup_neutralize(raw, densify(bucket(rank(beta_last_60_days_spy), range=\"0, 1, 0.1\")))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 0.7,
+      "fitness": 0.37,
+      "turnover": 0.1217,
+      "returns": 0.0347,
+      "drawdown": 0.1442,
+      "margin": 0.00057,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.615,
+      "diagnostics": [
+        "LOW_SHARPE: 0.70 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.37 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:36:20-05:00"
+    },
+    {
+      "alpha_id": "MPzKvEja",
+      "name": "m16_plus_m51_decouple",
+      "cluster": "CL-9_MODEL16_MODEL51",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "expression": "msig = quantile(add(-ts_rank(multi_factor_static_score_derivative, 120) + 0.5, -ts_rank(relative_valuation_rank_derivative, 120) + 0.5, -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5, -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5, filter=true));\nrsig = quantile(add(-ts_rank(beta_last_60_days_spy, 252) + 0.5, -ts_rank(correlation_last_60_days_spy, 252) + 0.5, rank(unsystematic_risk_last_60_days) - 0.5, filter=true));\nquantile(add(msig, rsig, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.17,
+      "fitness": 0.85,
+      "turnover": 0.1024,
+      "returns": 0.0662,
+      "drawdown": 0.04,
+      "margin": 0.001293,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.2595,
+      "diagnostics": [
+        "LOW_SHARPE: 1.17 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.85 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:36:20-05:00"
+    },
+    {
+      "alpha_id": "JjzgaAwE",
+      "name": "fnd2_wc_novymarx_buyback",
+      "cluster": "CL-4_5_FORENSIC_WC",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "expression": "gp_a = ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(assets, 120), 252) - 0.5;\ninv = -ts_rank(ts_backfill(inventory, 120) / ts_backfill(sales, 120), 252) + 0.5;\nrec = -ts_rank(ts_backfill(receivable, 120) / ts_backfill(sales, 120), 252) + 0.5;\ndrc = ts_rank(ts_backfill(fnd6_drc, 120) / ts_backfill(sales, 120), 252) - 0.5;\nbb = -ts_rank(ts_delta(sharesout, 252) / ts_delay(sharesout, 252), 252) + 0.5;\nag = -ts_rank(ts_delta(ts_backfill(assets, 120), 252) / ts_delay(ts_backfill(assets, 120), 252), 252) + 0.5;\nfn_tax = ts_rank(ts_backfill(income_taxes_paid_total, 252) / abs(ts_backfill(income_tax_expense_total, 252)), 252) - 0.5;\nfn_sbc = -ts_rank(ts_backfill(unrecognized_compensation_cost_nonvested_awards, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5;\nquantile(group_zscore(add(gp_a, inv, rec, drc, bb, ag, fn_tax, fn_sbc, filter=true), industry))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.1,
+      "fitness": 0.54,
+      "turnover": 0.0458,
+      "returns": 0.0299,
+      "drawdown": 0.0478,
+      "margin": 0.001304,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.925,
+      "diagnostics": [
+        "LOW_SHARPE: 1.10 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.54 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:36:20-05:00"
+    },
+    {
+      "alpha_id": "",
+      "name": "m16_m51_fnd2_wc_4way",
+      "cluster": "CL-UNTOUCHED_4WAY",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "expression": "msig = quantile(add(-ts_rank(multi_factor_static_score_derivative, 120) + 0.5, -ts_rank(relative_valuation_rank_derivative, 120) + 0.5, -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5, -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5, filter=true));\nrsig = quantile(add(-ts_rank(beta_last_60_days_spy, 252) + 0.5, -ts_rank(correlation_last_60_days_spy, 252) + 0.5, rank(unsystematic_risk_last_60_days) - 0.5, filter=true));\nfn = quantile(group_zscore(add(ts_rank(ts_backfill(income_taxes_paid_total, 252) / abs(ts_backfill(income_tax_expense_total, 252)), 252) - 0.5, ts_rank(ts_backfill(comprehensive_income_net_tax, 252) / ts_backfill(ppe_gross_value, 252), 252) - 0.5, -ts_rank(ts_backfill(unrecognized_compensation_cost_nonvested_awards, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5, -ts_rank(ts_backfill(deferred_tax_liabilities_total_4, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5, filter=true), industry));\nwc = quantile(group_zscore(add(ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(sales, 120), 252) - 0.5, -ts_rank(ts_backfill(inventory, 120) / ts_backfill(sales, 120), 252) + 0.5, -ts_rank(ts_backfill(receivable, 120) / ts_backfill(sales, 120), 252) + 0.5, -ts_rank(ts_backfill(sga_expense, 120) / ts_backfill(sales, 120), 252) + 0.5, ts_rank(ts_backfill(fnd6_drc, 120) / ts_backfill(sales, 120), 252) - 0.5, filter=true), industry));\nquantile(add(msig, rsig, fn, wc, filter=true))",
+      "status": "ERROR",
+      "sharpe": 0.0,
+      "fitness": 0.0,
+      "turnover": 0.0,
+      "drawdown": 0.0,
+      "self_corr": null,
+      "passes_pre_check": false,
+      "diagnostics": [
+        "ERROR: Expression with 85 operators exceeds limit of 64. <linkToCommonErrorMessages>Learn more</linkToCommonErrorMessages>"
+      ],
+      "timestamp_ny": "2026-12-27T09:36:20-05:00"
+    },
+    {
+      "alpha_id": "",
+      "name": "m16_m51_fnd2_wc_soc_5way",
+      "cluster": "CL-UNTOUCHED_5WAY",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "msig = quantile(add(-ts_rank(multi_factor_static_score_derivative, 120) + 0.5, -ts_rank(relative_valuation_rank_derivative, 120) + 0.5, -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5, -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5, filter=true));\nrsig = quantile(add(-ts_rank(beta_last_60_days_spy, 252) + 0.5, -ts_rank(correlation_last_60_days_spy, 252) + 0.5, rank(unsystematic_risk_last_60_days) - 0.5, filter=true));\nfn = quantile(group_zscore(add(ts_rank(ts_backfill(income_taxes_paid_total, 252) / abs(ts_backfill(income_tax_expense_total, 252)), 252) - 0.5, ts_rank(ts_backfill(comprehensive_income_net_tax, 252) / ts_backfill(ppe_gross_value, 252), 252) - 0.5, -ts_rank(ts_backfill(unrecognized_compensation_cost_nonvested_awards, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5, -ts_rank(ts_backfill(deferred_tax_liabilities_total_4, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5, filter=true), industry));\nwc = quantile(group_zscore(add(ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(sales, 120), 252) - 0.5, -ts_rank(ts_backfill(inventory, 120) / ts_backfill(sales, 120), 252) + 0.5, -ts_rank(ts_backfill(receivable, 120) / ts_backfill(sales, 120), 252) + 0.5, -ts_rank(ts_backfill(sga_expense, 120) / ts_backfill(sales, 120), 252) + 0.5, ts_rank(ts_backfill(fnd6_drc, 120) / ts_backfill(sales, 120), 252) - 0.5, filter=true), industry));\nsoc = quantile(add(-rank(ts_std_dev(scl12_buzz, 20)) + 0.5, -rank(ts_zscore(snt_social_volume, 60)) + 0.5, rank(ts_mean(snt_social_value, 20)) - 0.5, rank(ts_decay_linear(ts_backfill(mean_composite_sentiment_score, 20), 20)) - 0.5, filter=true));\nquantile(add(msig, rsig, fn, wc, soc, filter=true))",
+      "status": "ERROR",
+      "sharpe": 0.0,
+      "fitness": 0.0,
+      "turnover": 0.0,
+      "drawdown": 0.0,
+      "self_corr": null,
+      "passes_pre_check": false,
+      "diagnostics": [
+        "ERROR: Expression with 102 operators exceeds limit of 64. <linkToCommonErrorMessages>Learn more</linkToCommonErrorMessages>"
+      ],
+      "timestamp_ny": "2026-12-27T09:36:20-05:00"
+    },
+    {
+      "alpha_id": "j2G9plpe",
+      "name": "spearman_vwap_calm_social_news",
+      "cluster": "CL-12_13_SOC_PV",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "expression": "pv_corr = -quantile(ts_corr(rank(vwap), rank(volume), 10));\nvwap_d = quantile(ts_decay_linear((vwap - close) / close, 5));\ncalm = -quantile(ts_std_dev(scl12_buzz, 20));\nsoc_t = quantile(ts_mean(snt_social_value, 20));\nnews_c = quantile(ts_decay_linear(ts_backfill(mean_composite_sentiment_score, 20), 20));\nquantile(add(pv_corr, vwap_d, 0.5 * calm, 0.5 * soc_t, 0.5 * news_c, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.63,
+      "fitness": 0.89,
+      "turnover": 0.2785,
+      "returns": 0.0836,
+      "drawdown": 0.0511,
+      "margin": 0.0006,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.4605,
+      "diagnostics": [
+        "LOW_FITNESS: 0.89 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:36:21-05:00"
+    },
+    {
+      "alpha_id": "blzomjal",
+      "name": "spearman_vwap_calm_social_news_quad",
+      "cluster": "CL-12_13_SOC_PV",
+      "source": "mutation:quad_conviction",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "pv_corr = -quantile(ts_corr(rank(vwap), rank(volume), 10));\nvwap_d = quantile(ts_decay_linear((vwap - close) / close, 5));\ncalm = -quantile(ts_std_dev(scl12_buzz, 20));\nsoc_t = quantile(ts_mean(snt_social_value, 20));\nnews_c = quantile(ts_decay_linear(ts_backfill(mean_composite_sentiment_score, 20), 20));\nsigned_power(quantile(quantile(add(pv_corr, vwap_d, 0.5 * calm, 0.5 * soc_t, 0.5 * news_c, filter=true))), 2)",
+      "status": "SIMULATED",
+      "rating": "AVERAGE",
+      "sharpe": 1.77,
+      "fitness": 1.13,
+      "turnover": 0.263,
+      "returns": 0.108,
+      "drawdown": 0.0596,
+      "margin": 0.000822,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.7495,
+      "diagnostics": [],
+      "timestamp_ny": "2026-12-27T09:42:17-05:00"
+    },
+    {
+      "alpha_id": "0mgeVLK1",
+      "name": "m16_plus_m51_decouple_quad",
+      "cluster": "CL-9_MODEL16_MODEL51",
+      "source": "mutation:quad_conviction",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "msig = quantile(add(-ts_rank(multi_factor_static_score_derivative, 120) + 0.5, -ts_rank(relative_valuation_rank_derivative, 120) + 0.5, -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5, -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5, filter=true));\nrsig = quantile(add(-ts_rank(beta_last_60_days_spy, 252) + 0.5, -ts_rank(correlation_last_60_days_spy, 252) + 0.5, rank(unsystematic_risk_last_60_days) - 0.5, filter=true));\nsigned_power(quantile(quantile(add(msig, rsig, filter=true))), 2)",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.09,
+      "fitness": 0.77,
+      "turnover": 0.1013,
+      "returns": 0.0623,
+      "drawdown": 0.0532,
+      "margin": 0.001231,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.1515,
+      "diagnostics": [
+        "LOW_SHARPE: 1.09 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.77 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:42:17-05:00"
+    },
+    {
+      "alpha_id": "9qMae39x",
+      "name": "fnd2_wc_novymarx_buyback_quad",
+      "cluster": "CL-4_5_FORENSIC_WC",
+      "source": "mutation:quad_conviction",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "gp_a = ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(assets, 120), 252) - 0.5;\ninv = -ts_rank(ts_backfill(inventory, 120) / ts_backfill(sales, 120), 252) + 0.5;\nrec = -ts_rank(ts_backfill(receivable, 120) / ts_backfill(sales, 120), 252) + 0.5;\ndrc = ts_rank(ts_backfill(fnd6_drc, 120) / ts_backfill(sales, 120), 252) - 0.5;\nbb = -ts_rank(ts_delta(sharesout, 252) / ts_delay(sharesout, 252), 252) + 0.5;\nag = -ts_rank(ts_delta(ts_backfill(assets, 120), 252) / ts_delay(ts_backfill(assets, 120), 252), 252) + 0.5;\nfn_tax = ts_rank(ts_backfill(income_taxes_paid_total, 252) / abs(ts_backfill(income_tax_expense_total, 252)), 252) - 0.5;\nfn_sbc = -ts_rank(ts_backfill(unrecognized_compensation_cost_nonvested_awards, 252) / ts_backfill(ppe_gross_value, 252), 252) + 0.5;\nsigned_power(quantile(quantile(group_zscore(add(gp_a, inv, rec, drc, bb, ag, fn_tax, fn_sbc, filter=true), industry))), 2)",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.0,
+      "fitness": 0.51,
+      "turnover": 0.0522,
+      "returns": 0.0321,
+      "drawdown": 0.0585,
+      "margin": 0.001231,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.86,
+      "diagnostics": [
+        "LOW_SHARPE: 1.00 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.51 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:42:17-05:00"
+    },
+    {
+      "alpha_id": "LLzgQVzL",
+      "name": "spearman_vwap_calm_social_quad",
+      "cluster": "CL-12_13_SOC_PV",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "INDUSTRY",
+      "decay": 8,
+      "expression": "pv_corr = -quantile(ts_corr(rank(vwap), rank(volume), 10));\nvwap_d = quantile(ts_decay_linear((vwap - close) / close, 5));\ncalm = -quantile(ts_std_dev(scl12_buzz, 20));\nsoc_t = quantile(ts_mean(snt_social_value, 20));\nnews_c = quantile(ts_decay_linear(ts_backfill(mean_composite_sentiment_score, 20), 20));\nsigned_power(quantile(add(pv_corr, vwap_d, 0.5 * calm, 0.5 * soc_t, 0.5 * news_c, filter=true)), 2)",
+      "status": "SIMULATED",
+      "rating": "AVERAGE",
+      "sharpe": 1.65,
+      "fitness": 1.09,
+      "turnover": 0.2622,
+      "returns": 0.115,
+      "drawdown": 0.0612,
+      "margin": 0.000877,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.6675,
+      "diagnostics": [],
+      "timestamp_ny": "2026-12-27T09:42:17-05:00"
+    },
+    {
+      "alpha_id": "9qManoJq",
+      "name": "pv1_spearman_lowvol_buyback",
+      "cluster": "CL-PV1_LOWVOL_BB",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "pv_sp = -quantile(ts_corr(rank(vwap), rank(volume), 20));\nlv = -quantile(ts_std_dev(returns, 60));\nvol_ex = -quantile(ts_mean(volume / adv20, 5));\nbb = -quantile(ts_delta(sharesout, 252) / ts_delay(sharesout, 252));\nquantile(add(pv_sp, lv, vol_ex, bb, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 0.33,
+      "fitness": 0.19,
+      "turnover": 0.1402,
+      "returns": 0.0442,
+      "drawdown": 0.4456,
+      "margin": 0.000631,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": -0.2857,
+      "diagnostics": [
+        "LOW_SHARPE: 0.33 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.19 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:42:17-05:00"
+    },
+    {
+      "alpha_id": "Wjza5NYk",
+      "name": "top1000_m16_m51_wc_buyback",
+      "cluster": "CL-UNTOUCHED_TOP1000",
+      "source": "seed",
+      "universe": "TOP1000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 6,
+      "expression": "msig = quantile(add(-ts_rank(multi_factor_static_score_derivative, 120) + 0.5, -ts_rank(relative_valuation_rank_derivative, 120) + 0.5, -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5, -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5, filter=true));\nrsig = quantile(add(-ts_rank(beta_last_60_days_spy, 252) + 0.5, -ts_rank(correlation_last_60_days_spy, 252) + 0.5, rank(unsystematic_risk_last_60_days) - 0.5, filter=true));\nwc = quantile(group_zscore(add(ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(sales, 120), 252) - 0.5, -ts_rank(ts_backfill(inventory, 120) / ts_backfill(sales, 120), 252) + 0.5, -ts_rank(ts_backfill(receivable, 120) / ts_backfill(sales, 120), 252) + 0.5, ts_rank(ts_backfill(fnd6_drc, 120) / ts_backfill(sales, 120), 252) - 0.5, -ts_rank(ts_delta(sharesout, 252) / ts_delay(sharesout, 252), 252) + 0.5, filter=true), industry));\nquantile(add(msig, rsig, wc, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.07,
+      "fitness": 0.72,
+      "turnover": 0.089,
+      "returns": 0.0573,
+      "drawdown": 0.0563,
+      "margin": 0.001287,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.0945,
+      "diagnostics": [
+        "LOW_SHARPE: 1.07 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.72 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:42:18-05:00"
+    },
+    {
+      "alpha_id": "585aXJ0J",
+      "name": "opt8_parkinson_ratio_skew_beta",
+      "cluster": "CL-6_OPT8_VRP_BETA",
+      "source": "seed",
+      "universe": "TOP1000",
+      "neutralization": "SECTOR",
+      "decay": 6,
+      "expression": "pk_r = -ts_zscore(parkinson_volatility_30 / historical_volatility_30, 60);\nterm = ts_zscore(implied_volatility_mean_180 / implied_volatility_mean_30, 60);\nskw = -ts_zscore(implied_volatility_mean_skew_60 / implied_volatility_mean_60, 60);\nsig = quantile(add(rank(pk_r) - 0.5, rank(term) - 0.5, rank(skw) - 0.5, filter=true));\ngroup_neutralize(sig, densify(bucket(rank(beta_last_60_days_spy), range=\"0, 1, 0.1\")))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 0.15,
+      "fitness": 0.02,
+      "turnover": 0.306,
+      "returns": 0.0076,
+      "drawdown": 0.1263,
+      "margin": 5e-05,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.0725,
+      "diagnostics": [
+        "LOW_SHARPE: 0.15 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.02 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:45:30-05:00"
+    },
+    {
+      "alpha_id": "leGQm59x",
+      "name": "m16_all8_tsrank120",
+      "cluster": "CL-9_MODEL16_ALL8",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 4,
+      "expression": "m1 = -ts_rank(multi_factor_static_score_derivative, 120) + 0.5;\nm2 = -ts_rank(relative_valuation_rank_derivative, 120) + 0.5;\nm3 = -ts_rank(cashflow_efficiency_rank_derivative, 120) + 0.5;\nm4 = -ts_rank(earnings_certainty_rank_derivative, 120) + 0.5;\nm5 = -ts_rank(analyst_revision_rank_derivative, 120) + 0.5;\nm6 = -ts_rank(composite_factor_score_derivative, 120) + 0.5;\nm7 = -ts_rank(growth_potential_rank_derivative, 120) + 0.5;\nm8 = -ts_rank(multi_factor_acceleration_score_derivative, 120) + 0.5;\nquantile(add(m1, m2, m3, m4, m5, m6, m7, m8, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 0.9,
+      "fitness": 0.62,
+      "turnover": 0.0293,
+      "returns": 0.0594,
+      "drawdown": 0.1366,
+      "margin": 0.004058,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.935,
+      "diagnostics": [
+        "LOW_SHARPE: 0.90 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.62 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:45:30-05:00"
+    },
+    {
+      "alpha_id": "pwGVLMk3",
+      "name": "pv13_comp_rev_cust_graph",
+      "cluster": "CL-11_PV13_GRAPH",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "NONE",
+      "decay": 6,
+      "expression": "comp_res = -quantile(ts_decay_linear(ts_regression(zscore(returns), zscore(rel_ret_comp), 20, lag=0, rettype=0), 5));\ncust_auth = quantile(pv13_ustomergraphrank_page_rank) - quantile(pv13_com_page_rank);\ngroup_neutralize(quantile(add(comp_res, 0.35 * cust_auth, filter=true)), densify(pv13_r2_min2_3000_sector))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 1.23,
+      "fitness": 0.68,
+      "turnover": 0.3603,
+      "returns": 0.1093,
+      "drawdown": 0.0867,
+      "margin": 0.000607,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 1.1105,
+      "diagnostics": [
+        "LOW_SHARPE: 1.23 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.68 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:45:31-05:00"
+    },
+    {
+      "alpha_id": "N1zgYXOg",
+      "name": "news18_calm_soc8_fnd6_wc",
+      "cluster": "CL-12_NEWS18_SOC8",
+      "source": "seed",
+      "universe": "TOP3000",
+      "neutralization": "SUBINDUSTRY",
+      "decay": 8,
+      "expression": "n_earn = rank(ts_decay_linear(ts_backfill(mean_earnings_evaluation_sentiment, 60), 20)) - 0.5;\nn_ca = rank(ts_decay_linear(ts_backfill(mean_corporate_action_sentiment, 60), 20)) - 0.5;\ncalm = -rank(ts_zscore(snt_social_volume, 60)) + 0.5;\npv_c = -rank(ts_corr(rank(vwap), rank(volume), 10)) + 0.5;\nwc = group_rank(ts_rank((ts_backfill(sales, 120) - ts_backfill(cogs, 120)) / ts_backfill(sales, 120), 252), industry) - 0.5;\nquantile(add(n_earn, n_ca, calm, pv_c, wc, filter=true))",
+      "status": "SIMULATED",
+      "rating": "INFERIOR",
+      "sharpe": 0.01,
+      "fitness": 0.0,
+      "turnover": 0.1698,
+      "returns": 0.0003,
+      "drawdown": 0.1243,
+      "margin": 3e-06,
+      "yearly_sharpes": {},
+      "self_corr": null,
+      "passes_pre_check": false,
+      "passes_submission": false,
+      "composite_score": 0.0035,
+      "diagnostics": [
+        "LOW_SHARPE: 0.01 < 1.25. Try combining orthogonal pillar or own-history ts_rank.",
+        "LOW_FITNESS: 0.00 < 1.00. Check Turnover sweet spot (10%-18% via Decay) and Returns (quantile or signed_power(..., 2/3))."
+      ],
+      "timestamp_ny": "2026-12-27T09:45:31-05:00"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "date_ny": "2026-12-27",
+      "auto_submit": false,
+      "submitted_before": 0,
+      "submitted_after": 0,
+      "simulations_run": 16,
+      "stop_reason": "No new valid unique candidates available (add GEMINI_API_KEY or expand seed bank).",
+      "submitted_ids": [],
+      "timestamp_ny": "2026-12-27T09:45:31-05:00"
+    }
+  ]
 }
